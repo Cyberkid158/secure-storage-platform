@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Security Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        🔐 Secure<span>Storage</span>
+
+    </div>
+
+    <a href="/dashboard"
+       class="nav-link active">
+
+        <i class="fas fa-chart-pie"></i>
+        Dashboard
+
+    </a>
+
+    <a href="/web-upload"
+       class="nav-link">
+
+        <i class="fas fa-cloud-upload-alt"></i>
+        Upload Files
+
+    </a>
+
+    <a href="/files"
+       class="nav-link">
+
+        <i class="fas fa-folder-open"></i>
+        Secure Files
+
+    </a>
+
+    <a href="/logs"
+       class="nav-link">
+
+        <i class="fas fa-scroll"></i>
+        Audit Logs
+
+    </a>
+
+    {% if user.role == 'admin' %}
+
+    <a href="/admin"
+       class="nav-link">
+
+        <i class="fas fa-user-shield"></i>
+        Admin Panel
+
+    </a>
+
+    {% endif %}
+
+    <a href="/logout"
+       class="nav-link">
+
+        <i class="fas fa-sign-out-alt"></i>
+        Logout
+
+    </a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar d-flex justify-content-between align-items-center">
+
+        <div>
+
+            <h1>
+
+                🛡️ Cyber Security Dashboard
+
+            </h1>
+
+            <p class="text-secondary">
+
+                Enterprise Secure File Protection Platform
+
+            </p>
+
+        </div>
+
+        <div>
+
+            {% if user.role == 'admin' %}
+
+            <span class="badge-custom badge-admin">
+
+                ADMINISTRATOR
+
+            </span>
+
+            {% else %}
+
+            <span class="badge-custom badge-user">
+
+                STANDARD USER
+
+            </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- FLASH -->
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="alert alert-info">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+    {% endwith %}
+
+    <!-- ANALYTICS -->
+
+    <div class="row mb-4">
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card-box">
+
+                <div class="card-icon blue">
+
+                    <i class="fas fa-folder"></i>
+
+                </div>
+
+                <h5>Total Secure Files</h5>
+
+                <div class="stat-number">
+
+                    128
+
+                </div>
+
+                <small class="text-success">
+
+                    +12% this week
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card-box">
+
+                <div class="card-icon purple">
+
+                    <i class="fas fa-users"></i>
+
+                </div>
+
+                <h5>Active Users</h5>
+
+                <div class="stat-number">
+
+                    42
+
+                </div>
+
+                <small class="text-success">
+
+                    +5 new users
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card-box">
+
+                <div class="card-icon green">
+
+                    <i class="fas fa-lock"></i>
+
+                </div>
+
+                <h5>Encrypted Today</h5>
+
+                <div class="stat-number">
+
+                    87
+
+                </div>
+
+                <small class="text-success">
+
+                    AES-256 Active
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card-box">
+
+                <div class="card-icon orange">
+
+                    <i class="fas fa-shield-virus"></i>
+
+                </div>
+
+                <h5>Threat Events</h5>
+
+                <div class="stat-number">
+
+                    0
+
+                </div>
+
+                <small class="text-success">
+
+                    System Secure
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+
+    <div class="row mb-4">
+
+        <!-- FILE ACTIVITY -->
+
+        <div class="col-lg-8 mb-4">
+
+            <div class="card-box">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <h3>
+
+                        📊 File Activity Analytics
+
+                    </h3>
+
+                    <span class="badge-custom badge-admin">
+
+                        LIVE
+
+                    </span>
+
+                </div>
+
+                <canvas id="activityChart"
+                        height="110"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- SECURITY STATUS -->
+
+        <div class="col-lg-4 mb-4">
+
+            <div class="card-box">
+
+                <h3 class="mb-4">
+
+                    🛡️ Security Status
+
+                </h3>
+
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between">
+
+                        <span>Encryption Engine</span>
+
+                        <span class="text-success">
+
+                            100%
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress mt-2"
+                         style="height:10px; background:#111827;">
+
+                        <div class="progress-bar bg-success"
+                             style="width:100%"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between">
+
+                        <span>Firewall Protection</span>
+
+                        <span class="text-info">
+
+                            98%
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress mt-2"
+                         style="height:10px; background:#111827;">
+
+                        <div class="progress-bar bg-info"
+                             style="width:98%"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between">
+
+                        <span>Integrity Verification</span>
+
+                        <span class="text-warning">
+
+                            95%
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress mt-2"
+                         style="height:10px; background:#111827;">
+
+                        <div class="progress-bar bg-warning"
+                             style="width:95%"></div>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <div class="d-flex justify-content-between">
+
+                        <span>Audit Monitoring</span>
+
+                        <span class="text-primary">
+
+                            100%
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress mt-2"
+                         style="height:10px; background:#111827;">
+
+                        <div class="progress-bar bg-primary"
+                             style="width:100%"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- LOWER PANELS -->
+
+    <div class="row">
+
+        <!-- RECENT EVENTS -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card-box">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <h3>
+
+                        ⚡ Recent Security Events
+
+                    </h3>
+
+                    <span class="badge-custom badge-user">
+
+                        REAL-TIME
+
+                    </span>
+
+                </div>
+
+                <table class="table-dark-custom">
+
+                    <tr>
+
+                        <td>
+
+                            <i class="fas fa-upload text-primary"></i>
+
+                            File Uploaded
+
+                        </td>
+
+                        <td>
+
+                            secure_data.pdf
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+
+                            <i class="fas fa-lock-open text-success"></i>
+
+                            File Decrypted
+
+                        </td>
+
+                        <td>
+
+                            confidential.docx
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+
+                            <i class="fas fa-sign-in-alt text-info"></i>
+
+                            User Login
+
+                        </td>
+
+                        <td>
+
+                            admin
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+
+                            <i class="fas fa-shield-alt text-warning"></i>
+
+                            Integrity Verified
+
+                        </td>
+
+                        <td>
+
+                            image.png
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- SYSTEM STATUS -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card-box">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <h3>
+
+                        🖥️ System Monitoring
+
+                    </h3>
+
+                    <span class="badge-custom badge-admin">
+
+                        ONLINE
+
+                    </span>
+
+                </div>
+
+                <div class="row text-center">
+
+                    <div class="col-6 mb-4">
+
+                        <div class="card-icon blue mx-auto">
+
+                            <i class="fas fa-microchip"></i>
+
+                        </div>
+
+                        <h5>CPU Usage</h5>
+
+                        <h3>34%</h3>
+
+                    </div>
+
+                    <div class="col-6 mb-4">
+
+                        <div class="card-icon green mx-auto">
+
+                            <i class="fas fa-memory"></i>
+
+                        </div>
+
+                        <h5>Memory</h5>
+
+                        <h3>68%</h3>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="card-icon purple mx-auto">
+
+                            <i class="fas fa-database"></i>
+
+                        </div>
+
+                        <h5>Database</h5>
+
+                        <h3>Healthy</h3>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="card-icon orange mx-auto">
+
+                            <i class="fas fa-network-wired"></i>
+
+                        </div>
+
+                        <h5>Network</h5>
+
+                        <h3>Stable</h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHART JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('activityChart');
+
+new Chart(ctx, {
+
+    type: 'line',
+
+    data: {
+
+        labels: [
+            'Mon',
+            'Tue',
+            'Wed',
+            'Thu',
+            'Fri',
+            'Sat',
+            'Sun'
+        ],
+
+        datasets: [{
+
+            label: 'Encrypted Files',
+
+            data: [
+                12,
+                19,
+                8,
+                15,
+                22,
+                18,
+                25
+            ],
+
+            borderColor: '#3b82f6',
+
+            backgroundColor:
+            'rgba(59,130,246,0.15)',
+
+            tension:0.4,
+
+            fill:true
+
+        }]
+
+    },
+
+    options: {
+
+        responsive:true,
+
+        plugins:{
+
+            legend:{
+                labels:{
+                    color:'white'
+                }
+            }
+        },
+
+        scales:{
+
+            y:{
+                ticks:{
+                    color:'white'
+                },
+
+                grid:{
+                    color:'rgba(255,255,255,0.05)'
+                }
+            },
+
+            x:{
+                ticks:{
+                    color:'white'
+                },
+
+                grid:{
+                    color:'rgba(255,255,255,0.05)'
+                }
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

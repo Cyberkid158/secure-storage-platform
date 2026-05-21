@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Security Audit Logs</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        🔐 Secure<span>Storage</span>
+
+    </div>
+
+    <a href="/dashboard"
+       class="nav-link">
+
+        <i class="fas fa-chart-pie"></i>
+        Dashboard
+
+    </a>
+
+    <a href="/web-upload"
+       class="nav-link">
+
+        <i class="fas fa-cloud-upload-alt"></i>
+        Upload Files
+
+    </a>
+
+    <a href="/files"
+       class="nav-link">
+
+        <i class="fas fa-folder-open"></i>
+        Secure Files
+
+    </a>
+
+    <a href="/logs"
+       class="nav-link active">
+
+        <i class="fas fa-scroll"></i>
+        Audit Logs
+
+    </a>
+
+    {% if current_user.role == 'admin' %}
+
+    <a href="/admin"
+       class="nav-link">
+
+        <i class="fas fa-user-shield"></i>
+        Admin Panel
+
+    </a>
+
+    {% endif %}
+
+    <a href="/logout"
+       class="nav-link">
+
+        <i class="fas fa-sign-out-alt"></i>
+        Logout
+
+    </a>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar d-flex justify-content-between align-items-center">
+
+        <div>
+
+            <h1>
+
+                📋 Security Audit Logs
+
+            </h1>
+
+            <p class="text-secondary">
+
+                Monitor system activities and security events
+
+            </p>
+
+        </div>
+
+        <span class="badge-custom badge-admin">
+
+            Real-Time Monitoring
+
+        </span>
+
+    </div>
+
+    <!-- FLASH -->
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="alert alert-info">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+    {% endwith %}
+
+    <!-- LOGS TABLE -->
+
+    <div class="card-box">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h3>
+
+                🛡️ System Activity Logs
+
+            </h3>
+
+            <span class="badge-custom badge-user">
+
+                {{ logs|length }} Events
+
+            </span>
+
+        </div>
+
+        {% if logs %}
+
+        <table class="table-dark-custom">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Action</th>
+                    <th>User</th>
+                    <th>Target</th>
+                    <th>Timestamp</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for log in logs %}
+
+                <tr>
+
+                    <td>
+
+                        {{ log.id }}
+
+                    </td>
+
+                    <td>
+
+                        {% if log.action == 'LOGIN' %}
+
+                            <i class="fas fa-sign-in-alt text-success"></i>
+
+                        {% elif log.action == 'LOGOUT' %}
+
+                            <i class="fas fa-sign-out-alt text-warning"></i>
+
+                        {% elif log.action == 'UPLOAD' %}
+
+                            <i class="fas fa-upload text-primary"></i>
+
+                        {% elif log.action == 'DOWNLOAD' %}
+
+                            <i class="fas fa-download text-info"></i>
+
+                        {% elif log.action == 'DELETE' %}
+
+                            <i class="fas fa-trash text-danger"></i>
+
+                        {% elif log.action == 'DECRYPT' %}
+
+                            <i class="fas fa-lock-open text-success"></i>
+
+                        {% else %}
+
+                            <i class="fas fa-shield-alt text-secondary"></i>
+
+                        {% endif %}
+
+                        {{ log.action }}
+
+                    </td>
+
+                    <td>
+
+                        {{ log.username }}
+
+                    </td>
+
+                    <td>
+
+                        {% if log.filename %}
+
+                            {{ log.filename }}
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ log.timestamp }}
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge-custom badge-user">
+
+                            Success
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <!-- EMPTY -->
+
+        <div class="text-center py-5">
+
+            <div class="login-icon mb-4">
+
+                <i class="fas fa-scroll"></i>
+
+            </div>
+
+            <h3>
+
+                No Audit Logs Found
+
+            </h3>
+
+            <p class="text-secondary">
+
+                Security events and activities will appear here.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- SECURITY INFO -->
+
+    <div class="row mt-4">
+
+        <div class="col-md-4">
+
+            <div class="card-box text-center">
+
+                <div class="card-icon blue mx-auto">
+
+                    <i class="fas fa-eye"></i>
+
+                </div>
+
+                <h5>
+
+                    Monitoring
+
+                </h5>
+
+                <p class="text-secondary">
+
+                    Real-time event monitoring enabled
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card-box text-center">
+
+                <div class="card-icon purple mx-auto">
+
+                    <i class="fas fa-database"></i>
+
+                </div>
+
+                <h5>
+
+                    Audit Trail
+
+                </h5>
+
+                <p class="text-secondary">
+
+                    All activities securely recorded
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card-box text-center">
+
+                <div class="card-icon green mx-auto">
+
+                    <i class="fas fa-shield-alt"></i>
+
+                </div>
+
+                <h5>
+
+                    Security Status
+
+                </h5>
+
+                <p class="text-secondary">
+
+                    System integrity verified
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

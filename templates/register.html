@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Secure Account</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<div class="center-screen">
+
+    <div class="auth-card">
+
+        <!-- HEADER -->
+
+        <div class="text-center mb-4">
+
+            <div class="login-icon">
+
+                <i class="fas fa-user-shield"></i>
+
+            </div>
+
+            <h1 class="mt-3">
+
+                Create Secure Account
+
+            </h1>
+
+            <p class="text-secondary">
+
+                Register to access the encrypted storage platform
+
+            </p>
+
+        </div>
+
+        <!-- FLASH -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="alert alert-info">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+        {% endwith %}
+
+        <!-- FORM -->
+
+        <form method="POST">
+
+            <!-- USERNAME -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Username
+
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text input-dark">
+
+                        <i class="fas fa-user"></i>
+
+                    </span>
+
+                    <input type="text"
+                           name="username"
+                           class="form-control"
+                           placeholder="Choose username"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Email Address
+
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text input-dark">
+
+                        <i class="fas fa-envelope"></i>
+
+                    </span>
+
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           placeholder="Enter email address"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Password
+
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text input-dark">
+
+                        <i class="fas fa-lock"></i>
+
+                    </span>
+
+                    <input type="password"
+                           name="password"
+                           class="form-control"
+                           placeholder="Create strong password"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button type="submit"
+                    class="btn btn-purple-custom w-100">
+
+                <i class="fas fa-user-plus"></i>
+                Create Secure Account
+
+            </button>
+
+        </form>
+
+        <!-- FOOTER -->
+
+        <div class="text-center mt-4">
+
+            <p class="text-secondary">
+
+                Already have an account?
+
+            </p>
+
+            <a href="/login"
+               class="register-link">
+
+                Secure Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
